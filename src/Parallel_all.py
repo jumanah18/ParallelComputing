@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 cv2.setNumThreads(1)
 
 # CONFIGURATION
-INPUT_DIR = "image_dataset"
+INPUT_DIR = "images_dataset"
 OUTPUT_DIR = "sample_output/output_parallel"
 EDGES_DIR = "sample_output/output_parallel_edges"
 
@@ -218,6 +218,7 @@ def process_image(task):
                 })
 
         elif METHOD == "reduction":
+             print("Error:", img_path, e)
              return (0, {
                     "image": img_path,
                     "status": str(e)
@@ -311,6 +312,7 @@ def parallel_preprocess():
             )
 
             if METHOD == "atomic":
+                total_processed = sum(results)
                 processed_counter = atomic_counter.load()
 
             elif METHOD == "reduction":
